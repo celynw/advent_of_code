@@ -35,7 +35,7 @@ def _main(
 		except ValueError:
 			answer = answers[puzzle - 1]
 		status = f"{Fore.GREEN}[PASS]{Fore.RESET}" if answer == result else f"{Fore.RED}[FAIL]{Fore.RESET}"
-		print(f"{status} {answer} vs. {result}")
+		print(f"{status} result: {Fore.YELLOW}{result}{Fore.RESET}, answer: {Fore.GREEN}{answer}{Fore.RESET}")
 	else:
 		print(result)
 
