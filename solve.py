@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 import importlib
+import sys
 from pathlib import Path
 from typing import Annotated, cast
-from kellog import error
 
 import typer
 from colorama import Fore
+from kellog import error
 
 
 def _main(
@@ -19,11 +20,11 @@ def _main(
 ) -> None:
 	try:
 		solver = importlib.import_module(f"{year}.solvers.{puzzle}")
-	except ModuleNotFoundError as e:
+	except ModuleNotFoundError:
 		error(f"Solver {year}/solvers/{puzzle}.py not found")
-		quit(1)
+		sys.exit(1)
 
-	lines = read_input(Path(cast(str, solver.__file__)), test=test)
+	lines = _read_input(Path(cast(str, solver.__file__)), test=test)
 	result = solver.solve(lines)
 
 	if test:
@@ -39,7 +40,7 @@ def _main(
 		print(result)
 
 
-def read_input(path: Path, *, test: bool = False) -> list[str]:
+def _read_input(path: Path, *, test: bool = False) -> list[str]:
 	parent = "examples" if test else "puzzle_input"
 	path = path.parent.parent / parent / f"{path.stem}.txt"
 
