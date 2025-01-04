@@ -2,6 +2,7 @@
 import importlib
 from pathlib import Path
 from typing import Annotated, cast
+from kellog import error
 
 import typer
 from colorama import Fore
@@ -19,8 +20,8 @@ def _main(
 	try:
 		solver = importlib.import_module(f"{year}.solvers.{puzzle}")
 	except ModuleNotFoundError as e:
-		msg = f"Solver {year}.solvers.{puzzle} not found"
-		raise ModuleNotFoundError(msg) from e
+		error(f"Solver {year}/solvers/{puzzle}.py not found")
+		quit(1)
 
 	lines = read_input(Path(cast(str, solver.__file__)), test=test)
 	result = solver.solve(lines)
