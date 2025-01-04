@@ -39,7 +39,7 @@ def _main(
 		print(result)
 
 
-def read_input(path: Path, *, test: bool = False):
+def read_input(path: Path, *, test: bool = False) -> list[str]:
 	parent = "examples" if test else "puzzle_input"
 	path = path.parent.parent / parent / f"{path.stem}.txt"
 
